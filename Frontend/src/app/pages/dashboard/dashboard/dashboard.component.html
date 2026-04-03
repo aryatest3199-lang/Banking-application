@@ -1,0 +1,57 @@
+<div class="dashboard">
+
+  <h2>Dashboard</h2>
+
+  <!-- BALANCE CARD -->
+  <div class="card">
+    <h3>Total Balance</h3>
+    <h1>₹ {{ totalBalance | number:'1.2-2' }}</h1>
+  </div>
+
+  <!-- ACCOUNTS -->
+  <div class="accounts">
+    <h3>Your Accounts</h3>
+
+    <div class="account-list">
+      <div class="account-card" *ngFor="let acc of accounts">
+        <p>{{ acc.name }}</p>
+        <p>{{ acc.number }}</p>
+        <h3>₹ {{ acc.balance }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="actions">
+    <h3>Quick Actions</h3>
+
+    <div class="action-buttons">
+      <button routerLink="/transfer">Transfer</button>
+      <button routerLink="/payments">Pay Bills</button>
+      <button routerLink="/accounts">Accounts</button>
+    </div>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div class="transactions">
+    <h3>Recent Transactions</h3>
+
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+
+      <tr *ngFor="let txn of transactions">
+        <td>{{ txn.date }}</td>
+        <td>{{ txn.desc }}</td>
+        <td [ngClass]="txn.amount > 0 ? 'credit' : 'debit'">
+          ₹ {{ txn.amount }}
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+</div>

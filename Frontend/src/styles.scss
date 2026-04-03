@@ -1,0 +1,92 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+app-root {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ROOT */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* FORM BOX */
+.form-box {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px; /* 🔥 THIS CONTROLS ALL SPACING */
+}
+
+/* TITLE */
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f1f1f;
+  margin-bottom: 10px;
+}
+
+/* INPUT GROUP */
+input {
+  width: 100%;
+  display: block;
+
+  padding: 16px;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  background: #fafafa;
+
+  box-sizing: border-box; /* 🔥 ensures perfect width */
+}
+
+/* INPUT FOCUS */
+input:focus {
+  border-color: #4facfe;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.15);
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  display: block;
+
+  padding: 16px;
+  border-radius: 10px;
+  border: none;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  box-sizing: border-box; /* 🔥 same behavior */
+}
+
+
+/* BUTTON HOVER */
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* BUTTON ACTIVE */
+button:active {
+  transform: scale(0.98);
+}

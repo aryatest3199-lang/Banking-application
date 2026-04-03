@@ -1,0 +1,200 @@
+<div class="wizard">
+
+  <form [formGroup]="registerForm">
+
+    <div class="steps">
+
+      <!-- ================= STEP 1 ================= -->
+      <div class="step" [class.active]="step === 1">
+
+        <h3>Personal Information</h3>
+
+        <div class="form-row">
+          <input placeholder="First Name" formControlName="firstName" />
+          <input placeholder="Middle Name" formControlName="middleName" />
+          <input placeholder="Last Name" formControlName="lastName" />
+          <input type="date" formControlName="dob" />
+          <input placeholder="Gender" formControlName="gender" />
+          <input placeholder="Marital Status" formControlName="maritalStatus" />
+          <input placeholder="Father Name" formControlName="fatherName" />
+          <input placeholder="Mother Name" formControlName="motherName" />
+            <div class="file-field">
+            <label>Profile Pic</label>
+            <input type="file" (change)="onFileChange($event, 'profilePic')" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 2 ================= -->
+      <div class="step" [class.active]="step === 2">
+
+        <h3>Contact Information</h3>
+
+        <div class="form-row">
+          <input placeholder="Email" formControlName="email" />
+          <input placeholder="Phone" formControlName="phone" />
+          <input placeholder="Alternate Phone" formControlName="alternatePhone" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 3 ================= -->
+      <div class="step" [class.active]="step === 3">
+
+        <h3>Current Address</h3>
+
+        <div class="form-row" formGroupName="currentAddress">
+          <input placeholder="Street" formControlName="street" />
+          <input placeholder="City" formControlName="city" />
+          <input placeholder="State" formControlName="state" />
+          <input placeholder="Zip" formControlName="zip" />
+          <input placeholder="Country" formControlName="country" />
+        </div>
+
+        <h3>Permanent Address</h3>
+
+        <div class="form-row" formGroupName="permanentAddress">
+          <input placeholder="Street" formControlName="street" />
+          <input placeholder="City" formControlName="city" />
+          <input placeholder="State" formControlName="state" />
+          <input placeholder="Zip" formControlName="zip" />
+          <input placeholder="Country" formControlName="country" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 4 ================= -->
+      <div class="step" [class.active]="step === 4">
+
+        <h3>KYC Details</h3>
+
+        <div class="form-row">
+          <input placeholder="Aadhaar Number" formControlName="aadhaarNumber" />
+          <input placeholder="PAN Number" formControlName="panNumber" />
+          <input placeholder="Passport Number" formControlName="passportNumber" />
+          <input placeholder="Voter ID" formControlName="voterId" />
+          <input placeholder="Driving License" formControlName="drivingLicense" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 5 ================= -->
+      <div class="step" [class.active]="step === 5">
+
+        <h3>Bank Details</h3>
+        <p class="note">Account Number is auto-generated</p>
+
+        <div class="form-row" formGroupName="bankDetails">
+          <input placeholder="IFSC Code" formControlName="ifscCode" />
+          <input placeholder="Bank Name" formControlName="bankName" />
+          <input placeholder="Branch" formControlName="branch" />
+          <input placeholder="Account Type" formControlName="accountType" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 6 ================= -->
+      <div class="step" [class.active]="step === 6">
+
+        <h3>Employment</h3>
+
+        <div class="form-row" formGroupName="employment">
+          <input placeholder="Type" formControlName="type" />
+          <input placeholder="Company Name" formControlName="companyName" />
+          <input placeholder="Designation" formControlName="designation" />
+          <input placeholder="Salary" formControlName="salary" />
+          <input placeholder="Experience" formControlName="experience" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 7 ================= -->
+      <div class="step" [class.active]="step === 7">
+
+        <h3>Nominee</h3>
+
+        <div class="form-row" formGroupName="nominee">
+          <input placeholder="Name" formControlName="name" />
+          <input placeholder="Relation" formControlName="relation" />
+          <input placeholder="Phone" formControlName="phone" />
+          <input placeholder="Aadhaar Number" formControlName="aadhaarNumber" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 8 ================= -->
+      <div class="step" [class.active]="step === 8">
+
+        <h3>Account</h3>
+
+        <div class="form-row">
+          <input placeholder="Username" formControlName="username" />
+          <input type="password" placeholder="Password" formControlName="password" />
+          <input placeholder="Security Question" formControlName="securityQuestion" />
+          <input placeholder="Security Answer" formControlName="securityAnswer" />
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 9 ================= -->
+      <div class="step" [class.active]="step === 9">
+
+        <h3>Documents Upload</h3>
+
+        <div class="form-row" formGroupName="documents">
+
+          <div class="file-field">
+            <label>Aadhaar</label>
+            <input type="file" (change)="onFileChange($event, 'aadhaarFile')" />
+          </div>
+
+          <div class="file-field">
+            <label>PAN</label>
+            <input type="file" (change)="onFileChange($event, 'panFile')" />
+          </div>
+
+          <!-- <div class="file-field">
+            <label>Profile Pic</label>
+            <input type="file" (change)="onFileChange($event, 'profilePic')" />
+          </div> -->
+
+          <div class="file-field">
+            <label>Signature</label>
+            <input type="file" (change)="onFileChange($event, 'signature')" />
+          </div>
+
+          <div class="file-field">
+            <label>Address Proof</label>
+            <input type="file" (change)="onFileChange($event, 'addressProof')" />
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= STEP 10 ================= -->
+      <div class="step" [class.active]="step === 10">
+
+        <h3>Review</h3>
+
+        <pre>{{ registerForm.value | json }}</pre>
+
+      </div>
+
+    </div>
+
+  </form>
+
+  <!-- ================= BUTTONS ================= -->
+  <div class="actions">
+
+    <button (click)="back()" [disabled]="step === 1">Previous</button>
+
+    <button (click)="next()" *ngIf="step < 10">Next</button>
+
+    <button (click)="submit()" *ngIf="step === 10">Submit</button>
+
+  </div>
+
+</div>

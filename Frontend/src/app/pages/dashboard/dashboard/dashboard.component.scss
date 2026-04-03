@@ -1,0 +1,73 @@
+.dashboard {
+  padding: 20px;
+}
+
+.balance-card {
+  background: #003366;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.accounts {
+  margin-bottom: 20px;
+}
+
+.account-list {
+  display: flex;
+  gap: 15px;
+}
+
+.account-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  flex: 1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.actions {
+  margin-bottom: 20px;
+}
+
+.action-buttons button {
+  margin-right: 10px;
+  padding: 10px 15px;
+  border: none;
+  background: #0055aa;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.action-buttons button:hover {
+  background: #003366;
+}
+
+.transactions table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.transactions th, .transactions td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.credit {
+  color: green;
+}
+
+.debit {
+  color: red;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}

@@ -1,0 +1,17 @@
+<div class="auth-container">
+
+  <div class="slider" [class.register-active]="isRegister">
+
+    <!-- LOGIN -->
+    <div class="panel login">
+      <app-login (goToRegister)="showRegister()"></app-login>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="panel register">
+      <app-register (goToLogin)="showLogin()"></app-register>
+    </div>
+
+  </div>
+
+</div>

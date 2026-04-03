@@ -1,0 +1,64 @@
+<div class="transfer">
+
+  <h2>Fund Transfer</h2>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success" *ngIf="success">
+    ✅ Transfer Successful!
+  </div>
+
+  <!-- FORM -->
+  <div class="card transfer-form" *ngIf="!success">
+
+    <!-- FROM ACCOUNT -->
+    <div class="form-group">
+      <label>From Account</label>
+      <select [(ngModel)]="transferData.fromAccount">
+        <option value="">Select Account</option>
+        <option *ngFor="let acc of accounts" [value]="acc.number">
+          {{ acc.number }} (₹{{ acc.balance | number }})
+        </option>
+      </select>
+    </div>
+
+    <!-- BENEFICIARY -->
+    <div class="form-group">
+      <label>Beneficiary</label>
+      <select [(ngModel)]="transferData.beneficiary">
+        <option value="">Select Beneficiary</option>
+        <option *ngFor="let b of beneficiaries" [value]="b.account">
+          {{ b.name }} - {{ b.bank }}
+        </option>
+      </select>
+    </div>
+
+    <!-- TRANSFER TYPE -->
+    <div class="form-group">
+      <label>Transfer Type</label>
+      <select [(ngModel)]="transferData.type">
+        <option>IMPS</option>
+        <option>NEFT</option>
+        <option>RTGS</option>
+      </select>
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="form-group">
+      <label>Amount</label>
+      <input type="number" [(ngModel)]="transferData.amount" placeholder="Enter amount" />
+    </div>
+
+    <!-- REMARKS -->
+    <div class="form-group">
+      <label>Remarks</label>
+      <input type="text" [(ngModel)]="transferData.remarks" placeholder="Optional" />
+    </div>
+
+    <!-- SUBMIT -->
+    <button class="submit-btn" (click)="submitTransfer()">
+      Transfer Money
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,99 @@
+<div class="users-container">
+  <div class="cards-grid">
+    <div class="user-card" *ngFor="let user of users">
+      <div class="card-inner">
+        <!-- ================= FRONT ================= -->
+        <div class="card-front">
+          <!-- Profile Image -->
+          <div class="card-header">
+            <img [src]="user.documents?.profilePic ? user.documents?.profilePic : user.profilePic || 'assets/user.png'" alt="profile" />
+          </div>
+
+          <div class="card-body">
+            <h3>Firstname: {{ user.firstName }} {{ user.middleName }} {{ user.lastName }}</h3>
+            <p>{{ user.email }}</p>
+            <p>{{ user.phone }}</p>
+            <!-- BASIC -->
+          <div class="section">
+            <h4>Basic</h4>
+            <p><strong>DOB:</strong> {{ user.dob | date }}</p>
+            <p><strong>Gender:</strong> {{ user.gender }}</p>
+            <p><strong>Marital Status:</strong> {{ user.maritalStatus }}</p>
+          </div>
+          </div>
+        </div>
+
+        <!-- ================= BACK ================= -->
+        <div class="card-back">
+          
+
+          <!-- FAMILY -->
+          <div class="section">
+            <h4>Family</h4>
+            <p><strong>Father:</strong> {{ user.fatherName }}</p>
+            <p><strong>Mother:</strong> {{ user.motherName }}</p>
+          </div>
+
+          <!-- CURRENT ADDRESS -->
+          <div class="section">
+            <h4>Current Address</h4>
+            <p>{{ user.currentAddress?.street }}, {{ user.currentAddress?.city }}</p>
+            <p>{{ user.currentAddress?.state }} - {{ user.currentAddress?.zip }}</p>
+          </div>
+
+          <!-- PERMANENT ADDRESS -->
+          <div class="section">
+            <h4>Permanent Address</h4>
+            <p>{{ user.permanentAddress?.street }}, {{ user.permanentAddress?.city }}</p>
+            <p>{{ user.permanentAddress?.state }} - {{ user.permanentAddress?.zip }}</p>
+          </div>
+
+          <!-- KYC -->
+          <div class="section">
+            <h4>KYC</h4>
+            <p><strong>Aadhaar:</strong> {{ user.aadhaarNumber }}</p>
+            <p><strong>PAN:</strong> {{ user.panNumber }}</p>
+            <p><strong>Passport:</strong> {{ user.passportNumber }}</p>
+            <p><strong>Voter ID:</strong> {{ user.voterId }}</p>
+            <p><strong>Driving License:</strong> {{ user.drivingLicense }}</p>
+          </div>
+
+          <!-- EMPLOYMENT -->
+          <div class="section">
+            <h4>Employment</h4>
+            <p><strong>Type:</strong> {{ user.employment?.type }}</p>
+            <p><strong>Company:</strong> {{ user.employment?.companyName }}</p>
+            <p><strong>Designation:</strong> {{ user.employment?.designation }}</p>
+            <p><strong>Salary:</strong> {{ user.employment?.salary }}</p>
+            <p><strong>Experience:</strong> {{ user.employment?.experience }} yrs</p>
+          </div>
+
+          <!-- NOMINEE -->
+          <div class="section">
+            <h4>Nominee</h4>
+            <p><strong>Name:</strong> {{ user.nominee?.name }}</p>
+            <p><strong>Relation:</strong> {{ user.nominee?.relation }}</p>
+            <p><strong>Phone:</strong> {{ user.nominee?.phone }}</p>
+          </div>
+
+          <!-- BANK -->
+          <div class="section">
+            <h4>Bank</h4>
+            <p><strong>Type:</strong> {{ user.bankDetails?.accountType }}</p>
+            <p><strong>Bank:</strong> {{ user.bankDetails?.bankName }}</p>
+            <p><strong>Branch:</strong> {{ user.bankDetails?.branch }}</p>
+            <p><strong>IFSC:</strong> {{ user.bankDetails?.ifscCode }}</p>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="section">
+            <h4>Account</h4>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Role:</strong> {{ user.role }}</p>
+            <p><strong>Status:</strong> {{ user.isActive ? 'Active' : 'Inactive' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

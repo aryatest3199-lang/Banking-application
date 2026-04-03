@@ -1,0 +1,110 @@
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.account-card {
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* HEADER */
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.status.active {
+  background: #e6ffe6;
+  color: green;
+}
+
+/* DETAILS GRID */
+.account-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 12px;
+  color: #888;
+}
+
+p {
+  margin: 2px 0;
+}
+
+/* BALANCE */
+.balance-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.balance-section h2 {
+  color: #003366;
+}
+
+/* FOOTER */
+.account-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.updated {
+  font-size: 12px;
+  color: #777;
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  padding: 6px 12px;
+  border: none;
+  background: #003366;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #0055aa;
+}
+
+
+.account-card:nth-child(1) {
+  border-left-color: #00aaff;
+}
+
+.account-card:nth-child(2) {
+  border-left-color: #00cc66;
+}
+
+.account-card:nth-child(3) {
+  border-left-color: orange;
+}

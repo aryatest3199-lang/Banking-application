@@ -1,0 +1,85 @@
+<div class="payments-container">
+  <!-- HEADER -->
+  <div class="page-header">
+    <h2>Bill Payments</h2>
+    <p>Pay your utility bills, recharge & services</p>
+  </div>
+
+  <!-- DEBUG (optional - remove later) -->
+  <!-- <p>Selected Category: {{ selectedCategory }}</p> -->
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success" *ngIf="success">✅ Payment Successful!</div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="payment-layout" *ngIf="!success">
+    <!-- LEFT: FORM -->
+    <div class="payment-form card">
+      <!-- CATEGORY -->
+      <div class="form-group">
+        <select [(ngModel)]="selectedCategory" name="category">
+          <option value="">Select</option>
+          <option *ngFor="let cat of categories" [value]="cat.key">
+            {{ cat.label }}
+          </option>
+        </select>
+
+        <!-- BILLER -->
+        <div class="form-group" *ngIf="selectedCategory">
+          <label>Biller</label>
+          <select [(ngModel)]="paymentData.biller">
+            <option value="">Select Biller</option>
+            <option *ngFor="let b of billers[selectedCategory] || []" [value]="b"></option>
+          </select>
+        </div>
+
+        <!-- CONSUMER NUMBER -->
+        <div class="form-group" *ngIf="selectedCategory">
+          <label>Consumer Number</label>
+          <input
+            type="text"
+            [(ngModel)]="paymentData.consumerNumber"
+            placeholder="Enter consumer number"
+          />
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="form-group" *ngIf="selectedCategory">
+          <label>Amount</label>
+          <input type="number" [(ngModel)]="paymentData.amount" placeholder="Enter amount" />
+        </div>
+
+        <!-- PAY BUTTON -->
+        <button
+          class="pay-btn"
+          (click)="makePayment()"
+          [disabled]="
+            !selectedCategory ||
+            !paymentData.biller ||
+            !paymentData.consumerNumber ||
+            !paymentData.amount
+          "
+        >
+          Pay Now
+        </button>
+      </div>
+
+      <!-- RIGHT: INFO PANEL -->
+      <div class="payment-info card">
+        <h3>Quick Info</h3>
+
+        <ul>
+          <li>✔ Secure Payments</li>
+          <li>✔ Instant Processing</li>
+          <li>✔ Saved Billers Available</li>
+          <li>✔ 24x7 Availability</li>
+        </ul>
+
+        <div class="note">
+          <strong>Note:</strong>
+          IMPS payments are instant. NEFT may take some time based on bank timings.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

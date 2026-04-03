@@ -1,0 +1,86 @@
+<div class="accounts">
+
+  <h2>My Accounts</h2>
+
+  <div class="accounts-list">
+
+    <div class="card account-card" *ngFor="let acc of accounts">
+
+      <!-- HEADER -->
+      <div class="account-header">
+        <h3>{{ acc.type }}</h3>
+        <span class="status" [ngClass]="acc.status.toLowerCase()">
+          {{ acc.status }}
+        </span>
+      </div>
+
+      <!-- DETAILS GRID -->
+      <div class="account-details">
+
+        <div>
+          <label>Account No</label>
+          <p>{{ acc.number }}</p>
+        </div>
+
+        <div *ngIf="acc.ifsc">
+          <label>IFSC</label>
+          <p>{{ acc.ifsc }}</p>
+        </div>
+
+        <div>
+          <label>Branch</label>
+          <p>{{ acc.branch }}</p>
+        </div>
+
+        <div>
+          <label>Currency</label>
+          <p>{{ acc.currency }}</p>
+        </div>
+
+        <div>
+          <label>Nominee</label>
+          <p>{{ acc.nominee }}</p>
+        </div>
+
+        <div>
+          <label>KYC Status</label>
+          <p class="kyc">{{ acc.kycStatus }}</p>
+        </div>
+
+      </div>
+
+      <!-- BALANCE -->
+      <div class="balance-section">
+
+        <div>
+          <label>Available Balance</label>
+          <h2>₹ {{ acc.availableBalance | number }}</h2>
+        </div>
+
+        <div>
+          <label>Ledger Balance</label>
+          <h3>₹ {{ acc.ledgerBalance | number }}</h3>
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="account-footer">
+
+        <span class="updated">
+          Last Updated: {{ acc.lastUpdated }}
+        </span>
+
+        <div class="actions">
+          <button>View</button>
+          <button>Statement</button>
+          <button routerLink="/transfer">Transfer</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
